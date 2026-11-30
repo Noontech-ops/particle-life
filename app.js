@@ -59,10 +59,13 @@
     const theme = document.documentElement.getAttribute('data-theme');
     if (theme === 'dark') return true;
     if (theme === 'light') return false;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return true;
   }
 
   function init() {
+    if (!document.documentElement.getAttribute('data-theme')) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
     resize();
     particles = ParticleSimulation.createParticles(params.countPerType, width, height);
     updateStats();
