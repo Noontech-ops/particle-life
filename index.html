@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Particle Life</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <canvas id="canvas"></canvas>
+    <div class="controls">
+      <div class="controls-header">
+        <h1>Particle Life</h1>
+        <button id="theme-toggle" aria-label="Toggle theme">
+          <span class="icon-sun">☀</span>
+          <span class="icon-moon">☽</span>
+        </button>
+      </div>
+      <p class="subtitle">Emergent behaviors from simple attraction rules</p>
+
+      <div class="controls-section">
+        <div class="button-row">
+          <button id="btn-play" class="btn-primary" aria-label="Play/Pause">▶ Play</button>
+          <button id="btn-rerandomize" class="btn-accent">Rerandomize</button>
+        </div>
+        <div class="button-row">
+          <button id="btn-reset-pos">Reset Positions</button>
+          <button id="btn-full-reset">Full Reset</button>
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <h2>Presets</h2>
+        <div class="button-row preset-row">
+          <button class="btn-preset" data-preset="ecosystem">Ecosystem</button>
+          <button class="btn-preset" data-preset="swarm">Swarm</button>
+          <button class="btn-preset" data-preset="chaos">Chaos</button>
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <h2>Parameters</h2>
+        <div class="slider-group">
+          <label for="slider-friction">Friction <span id="val-friction">0.15</span></label>
+          <input type="range" id="slider-friction" min="0.01" max="0.99" step="0.01" value="0.15">
+        </div>
+        <div class="slider-group">
+          <label for="slider-range">Force Range <span id="val-range">80</span>px</label>
+          <input type="range" id="slider-range" min="20" max="200" step="1" value="80">
+        </div>
+        <div class="slider-group">
+          <label for="slider-strength">Strength <span id="val-strength">1.0</span>x</label>
+          <input type="range" id="slider-strength" min="0.1" max="5.0" step="0.1" value="1.0">
+        </div>
+        <div class="slider-group">
+          <label for="slider-count">Particles/Type <span id="val-count">50</span></label>
+          <input type="range" id="slider-count" min="10" max="100" step="1" value="50">
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <h2>Attraction Matrix</h2>
+        <div id="matrix-container" class="matrix-container"></div>
+        <div id="matrix-tooltip" class="matrix-tooltip"></div>
+      </div>
+
+      <div class="stats">
+        <span id="stat-particles">300 particles</span>
+        <span id="stat-fps">0 fps</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="rules.js"></script>
+  <script src="simulation.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
